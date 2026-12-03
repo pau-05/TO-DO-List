@@ -1,1 +1,46 @@
-<p>nueva-tarea works!</p>
+<div class="container py-4">
+    <h1 class="mb-4">Tareas</h1>
+
+    <div class="row g-4">
+        <!-- FORMULARIO DE NUEVA TAREA -->
+        <div class="col-12 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Nueva tarea</h5>
+
+                    @if (confirmacion()) {
+                    <div class="alert alert-success">{{ confirmacion() }}</div>
+                    }
+
+                    <form [formGroup]="form" (ngSubmit)="crear()" novalidate>
+
+                        <div class="row">
+                            <div class="mb-3">
+                                <label for="titulo" class="form-label">Titulo</label>
+                                <input id="titulo" type="text" class="form-control" formControlName="titulo">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label">Descripción</label>
+                                <input id="descripcion" type="text" class="form-control" required="false"
+                                    formControlName="descripcion">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Crear tarea</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                @for (tarea of (tareas | async); track tarea.id) {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <app-tarea-item [tarea]="tarea" (evento)="tareasService.eliminar($event)">
+                    </app-tarea-item>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+</div>

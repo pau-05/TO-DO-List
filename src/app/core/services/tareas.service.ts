@@ -12,17 +12,26 @@ export class TareasService {
     tareas = this._tareas.asObservable();
 
     //Agrega la tarea a la lista:
-    agregar(tarea: Tarea) {
-        const actual = this._tareas.value; // .value = lectura síncrona del valor guardado
-        const existe = actual.some(t => t.id === tarea.id);
+    agregar(tarea: Omit<Tarea, 'id'>) {
+        const actual = this._tareas.value;
 
-        // next() emite la lista nueva a todos los suscriptores (sin mutar la anterior)
-        if (!existe) this._tareas.next([...actual, tarea]);
+        //Busca el mayor de la listya y añade uno, si falla (vacío), empieza en 1 
+        const nuevoId = actual.length > 0
+            ? Math.max(...actual.map(t => t.id)) + 1
+            : 1;
+
+        const nuevaTarea: Tarea = {
+            ...tarea,
+            id: nuevoId
+        };
+
+        //Copia la lista y añade la nueva tarea
+        this._tareas.next([...actual, nuevaTarea]);
     }
 
     //Elimina la tarea:
     eliminar(id: number) {
-        const actual = this._tareas.value; // .value = lectura síncrona del valor guardado
+        const actual = this._tareas.value;
         //creo una lista nueva SIN esa tarea
         const nueva = actual.filter(t => t.id !== id);
         //emito la lista nueva
