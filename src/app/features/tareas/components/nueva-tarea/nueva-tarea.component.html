@@ -30,15 +30,6 @@
                     </form>
                 </div>
             </div>
-
-            <div class="row g-3">
-                @for (tarea of (tareas | async); track tarea.id) {
-                <div class="col-12 col-md-6 col-lg-4">
-                    <app-tarea-item [tarea]="tarea" (evento)="tareasService.eliminar($event)">
-                    </app-tarea-item>
-                </div>
-                }
-            </div>
         </div>
     </div>
 

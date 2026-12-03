@@ -1,8 +1,10 @@
-<div class="card h-100 shadow-sm">
-  <div class="card-body">
-    <h5 class="card-title">{{ tarea.titulo }}</h5>
-    <h6 class="card-subtitle mb-2 text-muted">{{ tarea.descripcion ?? '-' }}</h6>
+<div class="container">
+  <div class="card h-100 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ tarea.titulo }}</h5>
+      <h6 class="card-subtitle mb-2 text-muted">{{ tarea.descripcion ?? '-' }}</h6>
+    </div>
+    <div class="card-footer fw-bold">{{ tarea.id }}</div>
+    <button class="btn btn-danger" (click)="alPulsarEliminar()">Eliminar</button>
   </div>
-  <div class="card-footer fw-bold">{{ tarea.id }}</div>
-  <button class="btn btn-danger" (click)="alPulsarEliminar()">Eliminar</button>
 </div>
