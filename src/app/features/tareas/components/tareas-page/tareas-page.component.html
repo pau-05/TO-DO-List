@@ -1,1 +1,17 @@
-<p>tareas-page works!</p>
+<app-nueva-tarea></app-nueva-tarea>
+<div class="row g-3">
+
+  @for (tarea of tareas; track tarea.id) {
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <app-tarea-item
+        [tarea]="tarea"
+        (evento)="eliminarTarea($event)">
+      </app-tarea-item>
+    </div>
+
+  } @empty {
+    <p>No hay tareas registradas.</p>
+  }
+
+</div>
