@@ -2,14 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { TareasService } from '../../../../core/services/tareas.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Tarea } from '../../../../core/models/tarea';
-import { AsyncPipe } from '@angular/common';
-import { TareaItemComponent } from '../tarea-item/tarea-item.component';
 
 @Component({
   imports: [
     ReactiveFormsModule,
-    AsyncPipe,
-    TareaItemComponent
   ],
   selector: 'app-nueva-tarea',
   styleUrl: './nueva-tarea.component.scss',
@@ -36,7 +32,8 @@ export class NuevaTareaComponent {
 
     const nuevaTarea: Omit<Tarea, 'id'> = {
       titulo: datos.titulo,
-      descripcion: datos.descripcion,
+      // trim() quita espacios; si queda texto vacío ('' es falsy), || pasa a undefined
+      descripcion: datos.descripcion.trim() || undefined,
       terminada: false
     };
 
